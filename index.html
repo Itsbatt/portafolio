@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#09070d" />
-  <meta name="description" content="Web personal tipo bio-link con reproductor fijo y fondo 3D líquido." />
+  <meta name="description" content=".bat — perfil personal, música y redes." />
   <title>.bat · bio</title>
 
   <!-- Favicon y vista previa al compartir el enlace -->
@@ -38,7 +38,6 @@
       --lavanda-rgb: 157, 123, 176;
       --texto: #f4eefb;
 
-      /* Registrados como color: los degradados se animan al cambiar de tono */
       transition:
         --bg .6s ease,
         --neon .6s ease,
@@ -47,31 +46,11 @@
         --lavanda .6s ease;
     }
 
-    @property --bg {
-      syntax: '<color>';
-      inherits: true;
-      initial-value: #09070d;
-    }
-    @property --neon {
-      syntax: '<color>';
-      inherits: true;
-      initial-value: #a658ee;
-    }
-    @property --neon-2 {
-      syntax: '<color>';
-      inherits: true;
-      initial-value: #7b3fd6;
-    }
-    @property --neon-light {
-      syntax: '<color>';
-      inherits: true;
-      initial-value: #d9b8ff;
-    }
-    @property --lavanda {
-      syntax: '<color>';
-      inherits: true;
-      initial-value: #9d7bb0;
-    }
+    @property --bg { syntax: '<color>'; inherits: true; initial-value: #09070d; }
+    @property --neon { syntax: '<color>'; inherits: true; initial-value: #a658ee; }
+    @property --neon-2 { syntax: '<color>'; inherits: true; initial-value: #7b3fd6; }
+    @property --neon-light { syntax: '<color>'; inherits: true; initial-value: #d9b8ff; }
+    @property --lavanda { syntax: '<color>'; inherits: true; initial-value: #9d7bb0; }
 
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -93,7 +72,6 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior: none;
       background-color: var(--bg);
-      /* Respaldo rgba para navegadores sin color-mix */
       background-image:
         radial-gradient(55% 45% at 20% 10%, rgba(var(--neon-rgb), .10), transparent 70%),
         radial-gradient(50% 50% at 82% 90%, rgba(var(--neon-2-rgb), .08), transparent 72%);
@@ -129,13 +107,104 @@
         color-mix(in srgb, var(--bg) 76%, transparent) 100%);
     }
 
+    /* Grano de película sutil (elimina banding y da textura orgánica al cristal) */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .035;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Pantalla de entrada cinematográfica (click to enter) */
+    .enter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      color: var(--texto);
+      font: inherit;
+      background: rgba(var(--bg-rgb), .62);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      backdrop-filter: blur(26px) saturate(140%);
+      transition: opacity .55s cubic-bezier(.22, 1, .36, 1),
+                  transform .55s cubic-bezier(.22, 1, .36, 1),
+                  visibility .55s;
+    }
+    .enter-overlay.is-gone {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .enter-overlay:focus-visible { outline: none; }
+
+    .enter-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .enter-mark {
+      font-size: clamp(28px, 5.2vh, 38px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      color: var(--texto);
+      text-shadow: 0 0 28px rgba(var(--neon-rgb), .55);
+    }
+
+    .enter-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(244, 238, 251, .78);
+      background: rgba(var(--glass-rgb), .48);
+      border: 1px solid rgba(var(--neon-rgb), .26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 30px rgba(0, 0, 0, .45);
+      transition: transform .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .enter-overlay:hover .enter-hint,
+    .enter-overlay:focus-visible .enter-hint {
+      color: #fff;
+      border-color: rgba(var(--neon-rgb), .55);
+      transform: translateY(-1px);
+    }
+
+    .enter-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--neon-light);
+      box-shadow: 0 0 8px rgba(var(--neon-rgb), .9);
+      animation: pulso 2.2s ease-in-out infinite;
+    }
+
     /* ==========================================================
-       2) DISTRIBUCIÓN: DOS ELEMENTOS FLOTANTES
+       2) DISTRIBUCIÓN
        ========================================================== */
     .ui {
       position: relative;
       z-index: 2;
-      width: min(92vw, 368px);
+      width: min(92vw, 384px);
       display: flex;
       flex-direction: column;
       gap: clamp(8px, 1.6vh, 12px);
@@ -155,7 +224,14 @@
         0 4px 18px rgba(var(--bg-rgb), .45),
         inset 0 1px 0 rgba(var(--neon-rgb), .30),
         inset 0 -1px 0 rgba(var(--neon-rgb), .10);
-      transition: background-color .6s ease, border-color .6s ease, box-shadow .6s ease;
+      transition: background-color .6s ease, border-color .6s ease, box-shadow .6s ease,
+                  transform .55s cubic-bezier(.22, 1, .36, 1);
+      will-change: transform;
+    }
+
+    .glass.is-tilting {
+      transition: background-color .6s ease, border-color .6s ease, box-shadow .6s ease,
+                  transform .08s ease-out;
     }
 
     .glass::before {
@@ -166,6 +242,23 @@
       pointer-events: none;
       background: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 28%);
     }
+
+    /* Brillo especular suave que sigue al ratón sobre el cristal */
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, .11),
+        rgba(var(--neon-rgb), .08) 38%,
+        transparent 72%);
+      transition: opacity .35s ease;
+      z-index: 0;
+    }
+    .glass.is-tilting::after { opacity: 1; }
 
     .glass > * { position: relative; z-index: 1; }
 
@@ -180,8 +273,8 @@
 
     .avatar-wrap {
       position: relative;
-      width: clamp(72px, 14vh, 104px);
-      height: clamp(72px, 14vh, 104px);
+      width: clamp(72px, 13.5vh, 102px);
+      height: clamp(72px, 13.5vh, 102px);
       margin: 0 auto clamp(10px, 1.8vh, 14px);
       display: grid;
       place-items: center;
@@ -194,7 +287,6 @@
         0 14px 30px -14px rgba(0, 0, 0, .8);
     }
 
-    /* Halo morado sutil detrás de la foto */
     .avatar-wrap::before {
       content: "";
       position: absolute;
@@ -252,11 +344,18 @@
       text-overflow: ellipsis;
     }
 
+    .presence-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: clamp(7px, 1.4vh, 11px);
+    }
+
     .status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: clamp(7px, 1.4vh, 11px);
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 8.5px;
@@ -268,6 +367,19 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
       transition: background-color .6s ease, border-color .6s ease, color .6s ease;
     }
+
+    .activity {
+      margin: 0;
+      max-width: 100%;
+      padding: 0 8px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .64);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .activity.is-hidden { display: none; }
 
     .dot {
       width: 5px;
@@ -317,12 +429,12 @@
     .social:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
 
     /* ==========================================================
-       4) DOCK INFERIOR: REPRODUCTOR
+       4) DOCK INFERIOR: REPRODUCTOR + PLAYLIST
        ========================================================== */
     .dock {
       position: relative;
-      margin: 16px 0 18px;
-      padding: 10px 12px 20px;
+      margin: 15px 0 14px;
+      padding: 11px 12px 19px;
       border-radius: 20px;
       text-align: left;
       background-color: rgba(var(--glass-rgb), .45);
@@ -333,7 +445,7 @@
       transition: background-color .6s ease, border-color .6s ease, box-shadow .6s ease;
     }
 
-    .dock-main {
+    .dock-top {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -376,12 +488,57 @@
     }
     .cover-wrap img.is-missing { opacity: 0; }
 
-    /* Título y tiempo */
+    /* Mini indicador ecualizador (carátula y pista activa en playlist) */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      pointer-events: none;
+    }
+    .eq i {
+      display: block;
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--neon-light);
+      box-shadow: 0 0 6px rgba(var(--neon-rgb), .75);
+      transform-origin: bottom;
+      transform: scaleY(.32);
+    }
+    body.is-playing .eq i:nth-child(1) { animation: eqBar .72s ease-in-out infinite; }
+    body.is-playing .eq i:nth-child(2) { animation: eqBar .56s ease-in-out .16s infinite; }
+    body.is-playing .eq i:nth-child(3) { animation: eqBar .82s ease-in-out .08s infinite; }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    .cover-eq {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      z-index: 2;
+      padding: 3px 4px;
+      border-radius: 6px;
+      background: rgba(8, 5, 14, .72);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: scale(.85);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    body.is-playing .cover-eq { opacity: 1; transform: scale(1); }
+
+    .pl-eq { display: none; flex: none; margin-right: 2px; }
+    .pl-item.is-active .pl-eq { display: inline-flex; }
+
+    /* Título, artista y tiempo */
     .meta { flex: 1; min-width: 0; }
 
     .track {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: -.01em;
       color: #f2eafb;
@@ -390,27 +547,54 @@
       text-overflow: ellipsis;
     }
 
+    .artist {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--lavanda);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .artist:empty { display: none; }
+
     .time {
-      margin: 3px 0 0;
+      flex: none;
+      margin: 0;
       font-size: 10.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, .44);
+      color: rgba(255, 255, 255, .46);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      align-self: flex-start;
+      padding-top: 2px;
     }
-    .time .slash { margin: 0 4px; color: rgba(255, 255, 255, .22); }
+    .time .slash { margin: 0 3px; color: rgba(255, 255, 255, .22); }
 
-    /* Controles compactos */
+    /* Controles compactos en fila dedicada (el slider no aprieta el título) */
     .controls {
-      flex: none;
+      margin-top: 9px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .controls-transport {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .ctrl {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       padding: 0;
       border-radius: 50%;
       display: grid;
@@ -429,7 +613,8 @@
     }
     .ctrl:active { transform: scale(.92); }
     .ctrl:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
-    .ctrl[aria-pressed="true"] {
+    .ctrl[aria-pressed="true"],
+    .ctrl[aria-expanded="true"] {
       color: var(--neon-light);
       background: rgba(var(--neon-rgb), .20);
       border-color: rgba(var(--neon-rgb), .45);
@@ -442,7 +627,7 @@
     .volume {
       display: flex;
       align-items: center;
-      gap: 1px;
+      gap: 2px;
     }
 
     .vol-slider {
@@ -459,13 +644,13 @@
       opacity: 0;
       pointer-events: none;
       cursor: pointer;
-      transition: width .3s ease, opacity .3s ease, margin-left .3s ease;
+      transition: width .28s ease, opacity .28s ease, margin-left .28s ease;
     }
 
     .volume:hover .vol-slider,
     .volume:focus-within .vol-slider {
-      width: 54px;
-      margin-left: 2px;
+      width: 56px;
+      margin-left: 3px;
       opacity: 1;
       pointer-events: auto;
     }
@@ -495,16 +680,16 @@
 
     @media (hover: none) {
       .vol-slider {
-        width: 44px;
-        margin-left: 2px;
+        width: 48px;
+        margin-left: 3px;
         opacity: 1;
         pointer-events: auto;
       }
     }
 
     .play {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       padding: 0;
       border-radius: 50%;
       display: grid;
@@ -529,6 +714,7 @@
     .play:active { transform: scale(.95); }
     .play:focus-visible { outline: 2px solid var(--neon-light); outline-offset: 3px; }
     .play svg { width: 42%; height: 42%; transform: translateX(1px); }
+    .play.is-playing svg { transform: none; }
 
     /* Progreso fino integrado en el borde inferior */
     .seek {
@@ -581,6 +767,107 @@
     .seek:focus-visible .seek-thumb,
     .seek.dragging .seek-thumb { opacity: 1; }
 
+    /* Drawer desplegable de playlist */
+    .playlist {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      transition: max-height .32s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, margin .24s ease;
+    }
+    .playlist.open {
+      max-height: 186px;
+      opacity: 1;
+      margin: -4px 0 14px;
+    }
+
+    .playlist-scroll {
+      max-height: 184px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(var(--glass-rgb), .52);
+      border: 1px solid rgba(var(--neon-rgb), .16);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--neon-rgb), .35) transparent;
+    }
+    .playlist-scroll::-webkit-scrollbar { width: 4px; }
+    .playlist-scroll::-webkit-scrollbar-track { background: transparent; }
+    .playlist-scroll::-webkit-scrollbar-thumb {
+      background: rgba(var(--neon-rgb), .35);
+      border-radius: 999px;
+    }
+
+    .pl-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 7px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .pl-item:hover {
+      background: rgba(255, 255, 255, .055);
+    }
+    .pl-item.is-active {
+      background: rgba(var(--neon-rgb), .16);
+      border-color: rgba(var(--neon-rgb), .32);
+    }
+    .pl-item:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+
+    .pl-cover {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, .06);
+      display: block;
+    }
+
+    .pl-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pl-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f2eafb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pl-item.is-active .pl-title { color: var(--neon-light); }
+
+    .pl-artist {
+      font-size: 10px;
+      color: var(--lavanda);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-dur {
+      flex: none;
+      font-size: 10px;
+      color: rgba(255, 255, 255, .4);
+      font-variant-numeric: tabular-nums;
+    }
+
     /* ==========================================================
        5) TOAST
        ========================================================== */
@@ -609,43 +896,48 @@
     /* ==========================================================
        6) RESPONSIVE Y ACCESIBILIDAD
        ========================================================== */
-    @media (max-height: 520px) {
+    @media (max-height: 560px) {
       .profile { border-radius: 24px; padding: 12px 16px; }
-      .avatar-wrap { width: 64px; height: 64px; margin-bottom: 8px; }
+      .avatar-wrap { width: 62px; height: 62px; margin-bottom: 8px; }
       .nick { font-size: 18px; }
       .bio { font-size: 10.5px; }
-      .socials { margin-top: 0; }
-      .dock { margin: 10px 0 12px; border-radius: 16px; padding: 8px 10px 18px; }
-      .dock-main { min-height: 40px; }
+      .dock { margin: 10px 0 10px; border-radius: 16px; padding: 9px 10px 17px; }
       .cover-wrap { width: 38px; height: 38px; border-radius: 10px; }
-      .play { width: 36px; height: 36px; }
-      .ctrl { width: 27px; height: 27px; }
+      .play { width: 34px; height: 34px; }
+      .ctrl { width: 26px; height: 26px; }
+      .playlist.open { max-height: 132px; }
+      .playlist-scroll { max-height: 130px; }
     }
 
-    /* Móviles estrechos: los controles bajan a su propia fila para no apretar el título */
     @media (max-width: 420px) {
       .profile { padding-left: 14px; padding-right: 14px; }
-      .dock { padding: 9px 10px 20px; }
-      .dock-main { flex-wrap: wrap; gap: 8px; row-gap: 7px; }
-      .meta { flex: 1 1 110px; }
-      .controls { flex: 1 0 100%; justify-content: flex-end; gap: 6px; }
-      .cover-wrap { width: 38px; height: 38px; border-radius: 10px; }
+      .dock { padding: 10px 10px 18px; }
+      .cover-wrap { width: 40px; height: 40px; border-radius: 10px; }
       .ctrl { width: 27px; height: 27px; }
       .play { width: 36px; height: 36px; }
-      .track { font-size: 11.5px; }
-      .vol-slider { width: 44px; margin-left: 2px; opacity: 1; pointer-events: auto; }
+      .track { font-size: 12px; }
+      .artist { font-size: 10.5px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .dot { animation: none; }
-      .toast { transition: none; }
+      .dot, .enter-dot, body.is-playing .eq i { animation: none; }
+      .toast, .glass, .playlist, .enter-overlay { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Fondo 3D (Three.js pinta aquí) -->
+  <!-- Fondo 3D (Three.js pinta aquí en GPU) -->
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Entrada cinematográfica: desbloquea audio y música al primer clic -->
+  <button class="enter-overlay" id="enterOverlay" type="button" aria-label="Entrar y reproducir música">
+    <span class="enter-inner">
+      <span class="enter-mark" aria-hidden="true">.𝔟𝔞𝔱</span>
+      <span class="enter-hint"><span class="enter-dot" aria-hidden="true"></span>pulsa para entrar</span>
+    </span>
+  </button>
 
   <main class="ui">
 
@@ -654,42 +946,52 @@
 
       <div class="avatar-wrap">
         <span class="avatar-fallback" aria-hidden="true">.b</span>
-        <img id="avatar" src="assets/avatar.png" alt=""
-             onerror="this.classList.add('is-missing')" onload="this.classList.remove('is-missing')" />
+        <img id="avatar" src="assets/avatar.webp" alt="Avatar de .bat"
+             onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='assets/avatar.png'; } else { this.classList.add('is-missing'); }"
+             onload="this.classList.remove('is-missing')" />
       </div>
 
-      <h1 class="nick" id="nick">.bat</h1>
+      <h1 class="nick" id="nick" aria-label=".bat">.bat</h1>
       <p class="bio" id="bio">so crazy man</p>
-      <span class="status" id="status"><span class="dot" id="statusDot" aria-hidden="true"></span><span id="statusText">ONLINE</span></span>
+
+      <div class="presence-wrap">
+        <span class="status" id="status"><span class="dot" id="statusDot" aria-hidden="true"></span><span id="statusText">ONLINE</span></span>
+        <p class="activity is-hidden" id="activity"></p>
+      </div>
 
       <!-- Cápsula del reproductor, integrada dentro de la tarjeta -->
       <div class="dock" aria-label="Reproductor de audio">
-        <div class="dock-main">
+        <div class="dock-top">
           <div class="cover-wrap">
             <svg class="cover-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
             </svg>
             <img id="cover" alt="" class="is-missing"
                  onerror="this.classList.add('is-missing')" onload="this.classList.remove('is-missing')" />
+            <span class="eq cover-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
 
           <div class="meta">
             <p class="track" id="trackTitle">SOLO POR VOS</p>
-            <p class="time">
-              <span id="tCurrent">0:00</span><span class="slash" aria-hidden="true">/</span><span id="tTotal">3:12</span>
-            </p>
+            <p class="artist" id="trackArtist"></p>
           </div>
 
-          <div class="controls">
+          <p class="time">
+            <span id="tCurrent">0:00</span><span class="slash" aria-hidden="true">/</span><span id="tTotal">3:20</span>
+          </p>
+        </div>
+
+        <div class="controls">
+          <div class="controls-transport">
             <button class="ctrl" id="btnShuffle" type="button" aria-label="Activar reproducción aleatoria" aria-pressed="false" title="Aleatorio: desactivado">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="m15 15 6 6" /><path d="m4 4 5 5" />
               </svg>
             </button>
 
-            <button class="ctrl" id="btnRestart" type="button" aria-label="Reiniciar pista" title="Reiniciar pista">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+            <button class="ctrl" id="btnPrev" type="button" aria-label="Canción anterior" title="Anterior / reiniciar">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 5.5v13L10 12l9-6.5Z" fill="currentColor" stroke="none" /><path d="M6 5v14" />
               </svg>
             </button>
 
@@ -698,14 +1000,22 @@
             </button>
 
             <button class="ctrl" id="btnNext" type="button" aria-label="Siguiente canción" title="Siguiente canción">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 5.5v13l9-6.5-9-6.5Z" fill="currentColor" stroke="none" /><path d="M18 5v14" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="controls-right">
+            <button class="ctrl" id="btnList" type="button" aria-label="Mostrar lista de canciones" aria-expanded="false" aria-controls="playlist" title="Lista de canciones (L)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h11" />
               </svg>
             </button>
 
             <div class="volume" id="volume">
-              <button class="ctrl" id="btnMute" type="button" aria-label="Silenciar" title="Silenciar">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button class="ctrl" id="btnMute" type="button" aria-label="Silenciar" title="Silenciar (M)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.5 5.5a10 10 0 0 1 0 13" />
                 </svg>
               </button>
@@ -723,6 +1033,11 @@
             <div class="seek-thumb" id="thumb"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Lista desplegable de canciones -->
+      <div class="playlist" id="playlist" aria-label="Lista de canciones">
+        <div class="playlist-scroll" id="playlistItems"></div>
       </div>
 
       <!-- Redes (edita los href si cambian tus enlaces) -->
@@ -755,14 +1070,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Audio inicial: el catálogo y las canciones vienen de canciones.json -->
+  <!-- Audio: el catálogo y metadatos ligeros vienen de canciones.json -->
   <audio id="audio" preload="metadata"></audio>
 
-  <!-- Three.js (fondo 3D) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- jsmediatags: lee el título y la portada incrustada del .mp3 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+  <!-- Three.js 0.149.0 (soporte real de iridescence + shader GPU) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 
   <script>
   (function () {
@@ -773,19 +1085,16 @@
        ============================================================ */
     const CONFIG = {
       nick: '.𝔟𝔞𝔱',
+      nickLabel: '.bat',
       bio: 'so crazy man',
-
-      // Usuario de Discord que se copia al pulsar su icono
       discordUser: '.bat_.',
-
-      // ID numérico de tu cuenta de Discord para mostrar tu estado real (Lanyard).
-      // Debes estar en el servidor https://discord.gg/lanyard para que la API funcione.
-      // Déjalo vacío para mantener la píldora ONLINE con el color del tema.
+      // ID numérico de Discord para estado y actividad en tiempo real (Lanyard)
       discordUserId: '756797132614402129'
     };
 
-    const VOL = 0.5;                  // volumen del sintetizador
-    const SYNTH_DURATION = 192;       // 3:12 del pad de respaldo
+    const VOL = 0.5;
+    const SYNTH_DURATION = 192;
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const $ = function (id) { return document.getElementById(id); };
 
@@ -795,7 +1104,9 @@
       bio: $('bio'),
       statusDot: $('statusDot'),
       statusText: $('statusText'),
+      activity: $('activity'),
       trackTitle: $('trackTitle'),
+      trackArtist: $('trackArtist'),
       cover: $('cover'),
       tCurrent: $('tCurrent'),
       tTotal: $('tTotal'),
@@ -804,11 +1115,15 @@
       thumb: $('thumb'),
       btnPlay: $('btnPlay'),
       btnNext: $('btnNext'),
-      btnRestart: $('btnRestart'),
+      btnPrev: $('btnPrev'),
+      btnList: $('btnList'),
       btnMute: $('btnMute'),
       volume: $('volume'),
       volSlider: $('volSlider'),
       btnShuffle: $('btnShuffle'),
+      playlist: $('playlist'),
+      playlistItems: $('playlistItems'),
+      enterOverlay: $('enterOverlay'),
       btnDiscord: $('btnDiscord'),
       toast: $('toast'),
       audio: $('audio')
@@ -817,9 +1132,9 @@
     const ICONS = {
       play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.2v13.6a1 1 0 0 0 1.53.85l11-6.8a1 1 0 0 0 0-1.7l-11-6.8a1 1 0 0 0-1.53.85Z" fill="currentColor"/></svg>',
       pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.4" y="5.2" width="3.4" height="13.6" rx="1.7" fill="currentColor"/><rect x="13.2" y="5.2" width="3.4" height="13.6" rx="1.7" fill="currentColor"/></svg>',
-      volOn: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.5 5.5a10 10 0 0 1 0 13"/></svg>',
-      volMid: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>',
-      volOff: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>'
+      volOn: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.5 5.5a10 10 0 0 1 0 13"/></svg>',
+      volMid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>',
+      volOff: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>'
     };
 
     /* ============================================================
@@ -828,7 +1143,7 @@
     const audio = ui.audio;
 
     const state = {
-      mode: 'file',         // 'file' | 'synth'
+      mode: 'file',
       playing: false,
       muted: false,
       volume: 0.75,
@@ -838,6 +1153,7 @@
     };
 
     ui.nick.textContent = CONFIG.nick;
+    ui.nick.setAttribute('aria-label', CONFIG.nickLabel || CONFIG.nick);
     ui.bio.textContent = CONFIG.bio;
 
     /* ============================================================
@@ -845,36 +1161,35 @@
        ============================================================ */
     const CATALOG_URL = 'canciones.json';
 
-    // Respaldo si fetch no está disponible (por ejemplo, abierto con file://)
-    // Los 27 .mp3 reales; título y portada salen de la etiqueta ID3 del archivo
+    // Respaldo con metadatos, carátulas (.webp) y paletas precalculadas (funciona incluso en file://)
     const FALLBACK_TRACKS = [
-      { src: 'assets/songs/01 - SOLO POR VOS.mp3' },
-      { src: 'assets/songs/02 - M.A.I.mp3' },
-      { src: 'assets/songs/03 - 3 PECADOS DESPUES….mp3' },
-      { src: 'assets/songs/04 - Cicatrices.mp3' },
-      { src: 'assets/songs/05 - Besame Sin Sentir.mp3' },
-      { src: "assets/songs/06 - She Don't Give a Fo.mp3" },
-      { src: 'assets/songs/07 - Ameri.mp3' },
-      { src: 'assets/songs/08 - DOM1NGO.mp3' },
-      { src: 'assets/songs/09 - Morocha.mp3' },
-      { src: 'assets/songs/10 - Dangerous.mp3' },
-      { src: 'assets/songs/11 - Rain.mp3' },
-      { src: 'assets/songs/12 - Rain II.mp3' },
-      { src: 'assets/songs/14 - Plasma.mp3' },
-      { src: 'assets/songs/15 - ARRANCÁRMELO.mp3' },
-      { src: 'assets/songs/16 - CANGURO.mp3' },
-      { src: 'assets/songs/17 - Veneno.mp3' },
-      { src: 'assets/songs/18 - MEDIA LUNA.mp3' },
-      { src: 'assets/songs/19 - Todas Son Iguales.mp3' },
-      { src: 'assets/songs/20 - Catarsis.mp3' },
-      { src: 'assets/songs/21 - De Camino a Roma.mp3' },
-      { src: 'assets/songs/22 - Solo.mp3' },
-      { src: 'assets/songs/23 - Caja de Cristal.mp3' },
-      { src: 'assets/songs/24 - Lo Real.mp3' },
-      { src: 'assets/songs/25 - Aviones De Papel.mp3' },
-      { src: 'assets/songs/26 - Bicho raro.mp3' },
-      { src: 'assets/songs/27 - Delirios de un Poeta.mp3' },
-      { src: 'assets/songs/28 - Lo de Siempre.mp3' }
+      { src: "assets/songs/01 - SOLO POR VOS.mp3", title: "SOLO POR VOS", artist: "Trueno", duration: 200, cover: "assets/covers/cover-01.webp", palette: {"main": [195, 125, 87], "second": [136, 76, 53]} },
+      { src: "assets/songs/02 - M.A.I.mp3", title: "M.A.I", artist: "Milo j", duration: 184, cover: "assets/covers/cover-02.webp" },
+      { src: "assets/songs/03 - 3 PECADOS DESPUES….mp3", title: "3 PECADOS DESPUES…", artist: "Milo j", duration: 119, cover: "assets/covers/cover-03.webp", palette: {"main": [86, 8, 12], "second": [133, 119, 102]} },
+      { src: "assets/songs/04 - Cicatrices.mp3", title: "Cicatrices", artist: "Natos y Waor", duration: 176, cover: "assets/covers/cover-04.webp", palette: {"main": [197, 57, 37], "second": [184, 55, 38]} },
+      { src: "assets/songs/05 - Besame Sin Sentir.mp3", title: "Besame Sin Sentir", artist: "Micro TDH", duration: 248, cover: "assets/covers/cover-05.webp", palette: {"main": [201, 129, 62], "second": [117, 73, 41]} },
+      { src: "assets/songs/06 - She Don't Give a Fo.mp3", title: "She Don't Give a Fo", artist: "Duki, Khea", duration: 210, cover: "assets/covers/cover-06.webp", palette: {"main": [214, 40, 107], "second": [231, 120, 152]} },
+      { src: "assets/songs/07 - Ameri.mp3", title: "Ameri", artist: "Duki", duration: 199, cover: "assets/covers/cover-07.webp", palette: {"main": [78, 113, 162], "second": [137, 165, 193]} },
+      { src: "assets/songs/08 - DOM1NGO.mp3", title: "DOM1NGO", artist: "Milo j", duration: 189, cover: "assets/covers/cover-08.webp" },
+      { src: "assets/songs/09 - Morocha.mp3", title: "Morocha", artist: "Milo j", duration: 139, cover: "assets/covers/cover-09.webp", palette: {"main": [115, 85, 55], "second": [56, 35, 14]} },
+      { src: "assets/songs/10 - Dangerous.mp3", title: "Dangerous", artist: "Nicki Nicole, Trueno, Bizarrap", duration: 160, cover: "assets/covers/cover-10.webp", palette: {"main": [179, 1, 2], "second": [227, 169, 138]} },
+      { src: "assets/songs/11 - Rain.mp3", title: "Rain", artist: "Trueno", duration: 183, cover: "assets/covers/cover-11.webp", palette: {"main": [102, 106, 41], "second": [62, 50, 82]} },
+      { src: "assets/songs/12 - Rain II.mp3", title: "Rain II", artist: "Trueno, Taiu, TATOOL, XOVOX", duration: 198, cover: "assets/covers/cover-12.webp", palette: {"main": [37, 85, 135], "second": [24, 37, 56]} },
+      { src: "assets/songs/14 - Plasma.mp3", title: "Plasma", artist: "DR. GABBA", duration: 252, cover: "assets/covers/cover-14.webp", palette: {"main": [197, 167, 150], "second": [198, 200, 233]} },
+      { src: "assets/songs/15 - ARRANCÁRMELO.mp3", title: "ARRANCÁRMELO", artist: "WOS", duration: 184, cover: "assets/covers/cover-15.webp", palette: {"main": [101, 73, 39], "second": [41, 23, 6]} },
+      { src: "assets/songs/16 - CANGURO.mp3", title: "CANGURO", artist: "WOS", duration: 197, cover: "assets/covers/cover-16.webp", palette: {"main": [234, 154, 69], "second": [168, 87, 24]} },
+      { src: "assets/songs/17 - Veneno.mp3", title: "Veneno", artist: "Delaossa, KIDDO, J.Moods", duration: 259, cover: "assets/covers/cover-17.webp", palette: {"main": [30, 104, 101], "second": [105, 155, 146]} },
+      { src: "assets/songs/18 - MEDIA LUNA.mp3", title: "MEDIA LUNA", artist: "Mora", duration: 135, cover: "assets/covers/cover-18.webp", palette: {"main": [4, 90, 194], "second": [122, 148, 212]} },
+      { src: "assets/songs/19 - Todas Son Iguales.mp3", title: "Todas Son Iguales", artist: "Azze, Verdu SZ, LTD 33", duration: 199, cover: "assets/covers/cover-19.webp", palette: {"main": [99, 90, 60], "second": [29, 27, 21]} },
+      { src: "assets/songs/20 - Catarsis.mp3", title: "Catarsis", artist: "Castro28002", duration: 214, cover: "assets/covers/cover-20.webp", palette: {"main": [119, 56, 57], "second": [163, 120, 120]} },
+      { src: "assets/songs/21 - De Camino a Roma.mp3", title: "De Camino a Roma", artist: "Castro28002", duration: 230, cover: "assets/covers/cover-21.webp" },
+      { src: "assets/songs/22 - Solo.mp3", title: "Solo", artist: "Hard GZ, Dualy", duration: 165, cover: "assets/covers/cover-22.webp", palette: {"main": [201, 184, 166], "second": [151, 133, 120]} },
+      { src: "assets/songs/23 - Caja de Cristal.mp3", title: "Caja de Cristal", artist: "Hard GZ", duration: 179, cover: "assets/covers/cover-23.webp" },
+      { src: "assets/songs/24 - Lo Real.mp3", title: "Lo Real", artist: "Hard GZ, Nikone", duration: 207, cover: "assets/covers/cover-24.webp", palette: {"main": [119, 103, 100], "second": [54, 61, 66]} },
+      { src: "assets/songs/25 - Aviones De Papel.mp3", title: "Aviones De Papel", artist: "Nikone", duration: 180, cover: "assets/covers/cover-25.webp" },
+      { src: "assets/songs/26 - Bicho raro.mp3", title: "Bicho raro", artist: "Natos y Waor", duration: 238, cover: "assets/covers/cover-26.webp", palette: {"main": [197, 57, 37], "second": [184, 55, 38]} },
+      { src: "assets/songs/27 - Delirios de un Poeta.mp3", title: "Delirios de un Poeta", artist: "013", duration: 200, cover: "assets/covers/cover-27.webp", palette: {"main": [249, 2, 3], "second": [151, 23, 23]} },
+      { src: "assets/songs/28 - Lo de Siempre.mp3", title: "Lo de Siempre", artist: "Tatox", duration: 194, cover: "assets/covers/cover-28.webp", palette: {"main": [233, 199, 20], "second": [170, 136, 24]} }
     ];
 
     const DEFAULT_PALETTE = {
@@ -882,28 +1197,29 @@
       second: { r: 123, g: 63, b: 214 }
     };
 
+    const PALETTE_CACHE = new Map();
     let tracks = FALLBACK_TRACKS.slice();
     let currentIndex = 0;
     let paletteToken = 0;
+    let catalogReady = false;
+    let hasEntered = false;
 
     const MEMORY_KEY = 'bio-link:player';
     const shuf = { on: false, order: [], cursor: -1, last: '' };
 
     /* --- Utilidades de color --- */
     function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
-
     function trio(c) { return c.r + ', ' + c.g + ', ' + c.b; }
-
-    function hexColor(c) { return '#' + [c.r, c.g, c.b].map(function (n) {
-      const h = clamp(Math.round(n), 0, 255).toString(16);
-      return h.length === 1 ? '0' + h : h;
-    }).join(''); }
-
+    function hexColor(c) {
+      return '#' + [c.r, c.g, c.b].map(function (n) {
+        const h = clamp(Math.round(n), 0, 255).toString(16);
+        return h.length === 1 ? '0' + h : h;
+      }).join('');
+    }
     function distance(a, b) {
       const dr = a.r - b.r, dg = a.g - b.g, db = a.b - b.b;
       return Math.sqrt(dr * dr + dg * dg + db * db);
     }
-
     function mixColor(a, b, t) {
       return {
         r: Math.round(a.r + (b.r - a.r) * t),
@@ -911,13 +1227,11 @@
         b: Math.round(a.b + (b.b - a.b) * t)
       };
     }
-
     function rgbToHsl(r, g, b) {
       r /= 255; g /= 255; b /= 255;
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       const l = (max + min) / 2;
       let h = 0, s = 0;
-
       if (max !== min) {
         const d = max - min;
         s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
@@ -928,10 +1242,8 @@
       }
       return { h: h, s: s, l: l };
     }
-
     function hslToRgb(h, s, l) {
       let r, g, b;
-
       if (s === 0) {
         r = g = b = l;
       } else {
@@ -949,34 +1261,27 @@
         g = hue2rgb(p, q, h);
         b = hue2rgb(p, q, h - 1 / 3);
       }
-
-      return {
-        r: Math.round(r * 255),
-        g: Math.round(g * 255),
-        b: Math.round(b * 255)
-      };
+      return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
     }
-
-    // Ajusta un color para que funcione como acento sobre fondo oscuro
     function lively(c) {
       const hsl = rgbToHsl(c.r, c.g, c.b);
-      return hslToRgb(
-        hsl.h,
-        clamp(hsl.s, 0.52, 0.9),
-        clamp(hsl.l, 0.48, 0.66)
-      );
+      return hslToRgb(hsl.h, clamp(hsl.s, 0.52, 0.9), clamp(hsl.l, 0.48, 0.66));
     }
-
     function lighten(c, amount) {
       const hsl = rgbToHsl(c.r, c.g, c.b);
       return hslToRgb(hsl.h, clamp(hsl.s, 0.45, 0.9), clamp(hsl.l + amount, 0, 0.88));
     }
+    function darkTone(c) {
+      const hsl = rgbToHsl(c.r, c.g, c.b);
+      return hslToRgb(hsl.h, clamp(hsl.s, 0.40, 0.72), 0.065);
+    }
 
-    /* --- Extrae la paleta dominante de la portada --- */
+    /* --- Extrae y cachea la paleta dominante de la portada ligera --- */
     function extractPalette(src) {
-      return new Promise(function (resolve) {
-        if (!src) { resolve(null); return; }
+      if (!src) return Promise.resolve(null);
+      if (PALETTE_CACHE.has(src)) return Promise.resolve(PALETTE_CACHE.get(src));
 
+      return new Promise(function (resolve) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
 
@@ -986,7 +1291,6 @@
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
-
             const ctx = canvas.getContext('2d', { willReadFrequently: true });
             ctx.drawImage(img, 0, 0, size, size);
 
@@ -996,21 +1300,14 @@
             for (let i = 0; i < data.length; i += 4) {
               const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
               if (a < 140) continue;
-
-              const max = Math.max(r, g, b);
-              const min = Math.min(r, g, b);
+              const max = Math.max(r, g, b), min = Math.min(r, g, b);
               const l = (max + min) / 510;
               const sat = max === 0 ? 0 : (max - min) / max;
-
-              if (l < 0.06 || l > 0.94) continue; // descarta negros y blancos
-              if (sat < 0.14) continue;           // descarta grises
+              if (l < 0.06 || l > 0.94 || sat < 0.14) continue;
 
               const key = (r >> 4) + ':' + (g >> 4) + ':' + (b >> 4);
               const item = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0, score: 0 };
-              item.r += r;
-              item.g += g;
-              item.b += b;
-              item.n += 1;
+              item.r += r; item.g += g; item.b += b; item.n += 1;
               item.score += sat * l;
               buckets.set(key, item);
             }
@@ -1026,21 +1323,19 @@
               });
             });
 
-            // Si no hay color con presencia suficiente (portada B/N o sin imagen),
-            // se devuelve null y se usa la paleta morada por defecto.
             const solid = list.filter(function (item) { return item.n >= 10; });
-            if (!solid.length) { resolve(null); return; }
+            if (!solid.length) { PALETTE_CACHE.set(src, null); resolve(null); return; }
 
             solid.sort(function (x, y) { return y.score - x.score; });
-
             const main = solid[0];
             let second = solid[1] || main;
-
             for (let i = 1; i < solid.length; i++) {
               if (distance(solid[i], main) > 80) { second = solid[i]; break; }
             }
 
-            resolve({ main: main, second: second });
+            const result = { main: main, second: second };
+            PALETTE_CACHE.set(src, result);
+            resolve(result);
           } catch (err) {
             resolve(null);
           }
@@ -1051,78 +1346,6 @@
       });
     }
 
-    /* --- Metadatos del .mp3 con jsmediatags: título y portada incrustada --- */
-    const META_CACHE = new Map();
-
-    function metaClean(str) {
-      return String(str || '')
-        .replace(/[\uFEFF\u200B-\u200D\u2060]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function readMetadata(src) {
-      if (!src) return Promise.resolve(null);
-
-      const cached = META_CACHE.get(src);
-      if (cached) return cached;
-
-      const empty = { title: '', artist: '', cover: '' };
-
-      // Se descarga el archivo completo; encodeURI evita 404 con espacios y acentos
-      const job = fetch(encodeURI(src))
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.blob();
-        })
-        .then(function (blob) {
-          return new Promise(function (resolve) {
-            const lib = window.jsmediatags;
-
-            if (!lib || typeof lib.read !== 'function') {
-              resolve(empty);
-              return;
-            }
-
-            lib.read(blob, {
-              onSuccess: function (tag) {
-                const tags = (tag && tag.tags) || {};
-                const pic = tags.picture;
-                let cover = '';
-
-                if (pic && pic.data) {
-                  try {
-                    const bytes = new Uint8Array(pic.data);
-                    const image = new Blob([bytes], { type: pic.format || 'image/png' });
-                    cover = URL.createObjectURL(image);
-                  } catch (e) {
-                    cover = '';
-                  }
-                }
-
-                resolve({
-                  title: metaClean(tags.title),
-                  artist: metaClean(tags.artist),
-                  cover: cover
-                });
-              },
-              onError: function () { resolve(empty); }
-            });
-          });
-        })
-        .catch(function () { return empty; });
-
-      META_CACHE.set(src, job);
-      return job;
-    }
-
-    // Tono oscuro (luminosidad ~6,5 %) con el matiz de la portada
-    function darkTone(c) {
-      const hsl = rgbToHsl(c.r, c.g, c.b);
-      return hslToRgb(hsl.h, clamp(hsl.s, 0.40, 0.72), 0.065);
-    }
-
-    // Aplica la paleta de la portada a TODA la página y a la esfera 3D
     function applyTheme(palette) {
       const base = (palette && palette.main) ? palette.main : DEFAULT_PALETTE.main;
       const alt = (palette && palette.second) ? palette.second : DEFAULT_PALETTE.second;
@@ -1154,22 +1377,39 @@
       if (typeof window.__applySceneTheme === 'function') window.__applySceneTheme(theme);
     }
 
-    function applyPaletteFromCover(cover, token) {
-      if (!cover) {
-        applyTheme(DEFAULT_PALETTE);
+    function normalizeColor(c) {
+      if (!c) return null;
+      if (Array.isArray(c) && c.length >= 3) return { r: c[0], g: c[1], b: c[2] };
+      if (typeof c.r === 'number') return c;
+      return null;
+    }
+
+    function normalizePalette(p) {
+      if (!p) return null;
+      const main = normalizeColor(p.main);
+      const second = normalizeColor(p.second) || main;
+      return main ? { main: main, second: second } : null;
+    }
+
+    function applyPaletteForTrack(track, token) {
+      const preset = track && normalizePalette(track.palette);
+      if (preset) {
+        applyTheme(preset);
         return;
       }
 
+      const cover = displayCover(track);
+      if (!cover) { applyTheme(DEFAULT_PALETTE); return; }
+
       extractPalette(cover).then(function (palette) {
-        if (token !== paletteToken) return; // la canción cambió mientras tanto
+        if (token !== paletteToken) return;
         applyTheme(palette || DEFAULT_PALETTE);
       });
     }
 
-    /* --- Catálogo y selección de canción --- */
+    /* --- Catálogo, playlist y selección de canción --- */
     function setCover(src) {
       ui.cover.classList.remove('is-missing');
-
       if (!src) {
         ui.cover.removeAttribute('src');
         ui.cover.classList.add('is-missing');
@@ -1180,20 +1420,150 @@
 
     function fileNameTitle(src) {
       if (!src) return 'Pista';
-
       const file = src.substring(src.lastIndexOf('/') + 1);
-      const clean = file.replace(/\.[a-z0-9]+$/i, '').replace(/^\s*\d+\s*[-–—.]\s*/, '');
-      return clean || 'Pista';
+      return file.replace(/\.[a-z0-9]+$/i, '').replace(/^\s*\d+\s*[-–—.]\s*/, '') || 'Pista';
     }
 
     function displayTitle(track) {
-      if (track.meta && track.meta.title) return track.meta.title;
-      if (track.title) return track.title;
-      return fileNameTitle(track.src);
+      return track.title || fileNameTitle(track.src);
+    }
+
+    function displayArtist(track) {
+      return track.artist || '';
     }
 
     function displayCover(track) {
-      return track.cover || (track.meta && track.meta.cover) || '';
+      return track.cover || '';
+    }
+
+    function updateMediaSession(track) {
+      if (!('mediaSession' in navigator) || !track) return;
+      try {
+        const artwork = [];
+        const cov = displayCover(track);
+        if (cov) {
+          artwork.push({ src: new URL(cov, location.href).href, sizes: '160x160', type: 'image/webp' });
+        }
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: displayTitle(track),
+          artist: displayArtist(track) || CONFIG.nickLabel,
+          album: '.bat · bio',
+          artwork: artwork
+        });
+      } catch (e) {}
+    }
+
+    function initMediaSessionHandlers() {
+      if (!('mediaSession' in navigator)) return;
+      const ms = navigator.mediaSession;
+      const bind = function (action, fn) {
+        try { ms.setActionHandler(action, fn); } catch (e) {}
+      };
+      bind('play', play);
+      bind('pause', pause);
+      bind('previoustrack', prevTrack);
+      bind('nexttrack', nextTrack);
+      bind('seekbackward', function (d) { skipBy(-(d && d.seekOffset ? d.seekOffset : 5)); });
+      bind('seekforward', function (d) { skipBy(d && d.seekOffset ? d.seekOffset : 5); });
+      bind('seekto', function (d) {
+        const dur = totalDuration();
+        if (dur > 0 && d && isFinite(d.seekTime)) seek(d.seekTime / dur);
+      });
+    }
+
+    function syncMediaSessionPlayback() {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = state.playing ? 'playing' : 'paused';
+        const dur = totalDuration();
+        const pos = currentTime();
+        if (dur > 0 && isFinite(pos) && typeof navigator.mediaSession.setPositionState === 'function') {
+          navigator.mediaSession.setPositionState({
+            duration: dur,
+            playbackRate: 1,
+            position: clamp(pos, 0, dur)
+          });
+        }
+      } catch (e) {}
+    }
+
+    function renderPlaylist() {
+      const frag = document.createDocumentFragment();
+      tracks.forEach(function (track, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pl-item' + (idx === currentIndex ? ' is-active' : '');
+        btn.dataset.index = String(idx);
+
+        if (track.cover) {
+          const img = document.createElement('img');
+          img.className = 'pl-cover';
+          img.src = track.cover;
+          img.alt = '';
+          img.loading = 'lazy';
+          btn.appendChild(img);
+        }
+
+        const meta = document.createElement('span');
+        meta.className = 'pl-meta';
+
+        const t = document.createElement('span');
+        t.className = 'pl-title';
+        t.textContent = displayTitle(track);
+        meta.appendChild(t);
+
+        if (track.artist) {
+          const a = document.createElement('span');
+          a.className = 'pl-artist';
+          a.textContent = track.artist;
+          meta.appendChild(a);
+        }
+
+        btn.appendChild(meta);
+
+        const eq = document.createElement('span');
+        eq.className = 'eq pl-eq';
+        eq.setAttribute('aria-hidden', 'true');
+        eq.innerHTML = '<i></i><i></i><i></i>';
+        btn.appendChild(eq);
+
+        if (track.duration) {
+          const d = document.createElement('span');
+          d.className = 'pl-dur';
+          d.textContent = fmt(track.duration);
+          btn.appendChild(d);
+        }
+
+        btn.addEventListener('click', function () {
+          loadTrack(idx, true);
+        });
+
+        frag.appendChild(btn);
+      });
+
+      ui.playlistItems.textContent = '';
+      ui.playlistItems.appendChild(frag);
+    }
+
+    function syncPlaylistActive() {
+      const items = ui.playlistItems.children;
+      for (let i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-active', i === currentIndex);
+      }
+    }
+
+    function togglePlaylist(force) {
+      const open = typeof force === 'boolean' ? force : !ui.playlist.classList.contains('open');
+      ui.playlist.classList.toggle('open', open);
+      ui.btnList.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ui.btnList.setAttribute('aria-label', open ? 'Ocultar lista de canciones' : 'Mostrar lista de canciones');
+
+      if (open) {
+        const active = ui.playlistItems.children[currentIndex];
+        if (active && active.scrollIntoView) {
+          setTimeout(function () { active.scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' }); }, 120);
+        }
+      }
     }
 
     function loadTrack(index, autoplay) {
@@ -1217,8 +1587,11 @@
       state.mode = 'file';
 
       ui.trackTitle.textContent = displayTitle(track);
+      ui.trackArtist.textContent = displayArtist(track);
       setCover(displayCover(track));
-      applyPaletteFromCover(displayCover(track), token);
+      applyPaletteForTrack(track, token);
+      updateMediaSession(track);
+      syncPlaylistActive();
 
       if (track.src) {
         audio.src = encodeURI(track.src);
@@ -1228,7 +1601,6 @@
         state.mode = 'synth';
       }
 
-      // Memoria: última canción y posición dentro del orden aleatorio
       shuf.last = track.src || '';
       if (shuf.on) {
         const at = shuf.order.indexOf(track.src);
@@ -1240,22 +1612,6 @@
       render();
 
       if (autoplay) play();
-
-      // Título y carátula reales: se leen del propio .mp3 y se aplican aquí
-      if (track.src && !track.meta) {
-        readMetadata(track.src).then(function (meta) {
-          if (!meta) return;
-
-          track.meta = meta;
-          if (token !== paletteToken) return;
-
-          if (meta.title) ui.trackTitle.textContent = meta.title;
-          if (meta.cover) {
-            setCover(meta.cover);
-            applyPaletteFromCover(meta.cover, token);
-          }
-        });
-      }
     }
 
     function initCatalog() {
@@ -1266,31 +1622,29 @@
         })
         .then(function (data) {
           if (!Array.isArray(data)) throw new Error('Formato inválido');
-
           const clean = data.filter(function (t) {
             return t && typeof t.src === 'string';
           }).map(function (t) {
             return {
-              title: typeof t.title === 'string' ? t.title : '',
               src: t.src,
-              cover: typeof t.cover === 'string' ? t.cover : ''
+              title: typeof t.title === 'string' ? t.title : '',
+              artist: typeof t.artist === 'string' ? t.artist : '',
+              duration: typeof t.duration === 'number' && isFinite(t.duration) ? t.duration : 0,
+              cover: typeof t.cover === 'string' ? t.cover : '',
+              palette: t.palette || null
             };
           });
-
           if (!clean.length) throw new Error('Catálogo vacío');
-
           startCatalog(clean);
         })
         .catch(function () {
-          startCatalog(FALLBACK_TRACKS.map(function (t) {
-            return { title: t.title || '', src: t.src, cover: t.cover || '' };
-          }));
+          startCatalog(FALLBACK_TRACKS.map(function (t) { return Object.assign({}, t); }));
         });
     }
 
     function startCatalog(list) {
       tracks = list;
-
+      catalogReady = true;
       loadMemory();
       syncOrder();
 
@@ -1300,8 +1654,25 @@
         if (at >= 0) start = at;
       }
 
-      loadTrack(start, false);
+      renderPlaylist();
+      loadTrack(start, hasEntered);
       syncShuffleButton();
+    }
+
+    function enterSite() {
+      if (hasEntered) return;
+      hasEntered = true;
+      ensureAudioContext();
+      routeMediaElement();
+
+      if (ui.enterOverlay) {
+        ui.enterOverlay.classList.add('is-gone');
+        setTimeout(function () {
+          if (ui.enterOverlay) ui.enterOverlay.style.display = 'none';
+        }, 600);
+      }
+
+      if (catalogReady && !state.playing) play();
     }
 
     /* --- Memoria del reproductor y reproducción aleatoria --- */
@@ -1314,7 +1685,6 @@
 
     function loadMemory() {
       let data = null;
-
       try { data = JSON.parse(localStorage.getItem(MEMORY_KEY) || 'null'); } catch (e) { data = null; }
       if (!data || typeof data !== 'object') data = {};
 
@@ -1336,30 +1706,24 @@
           cursor: shuf.cursor,
           last: shuf.last
         }));
-      } catch (e) { /* modo privado o file:// sin permiso */ }
+      } catch (e) {}
     }
 
     function shuffleArray(list) {
       for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = list[i];
-        list[i] = list[j];
-        list[j] = tmp;
+        const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
       }
       return list;
     }
 
-    // Mantiene el orden guardado y añade las canciones nuevas al final
     function syncOrder() {
       const srcs = tracks.map(function (t) { return t.src; });
       const order = shuf.order.filter(function (src) { return srcs.indexOf(src) !== -1; });
-
       srcs.forEach(function (src) {
         if (order.indexOf(src) === -1) order.push(src);
       });
-
       shuf.order = order;
-
       if (!(shuf.cursor >= 0 && shuf.cursor < order.length)) {
         shuf.cursor = shuf.last ? order.indexOf(shuf.last) : -1;
       }
@@ -1373,13 +1737,10 @@
 
     function setShuffle(on) {
       if (!tracks.length) return;
-
       shuf.on = !!on;
 
       const current = tracks[currentIndex] ? tracks[currentIndex].src : '';
-      const rest = tracks.map(function (t) { return t.src; }).filter(function (src) {
-        return src !== current;
-      });
+      const rest = tracks.map(function (t) { return t.src; }).filter(function (src) { return src !== current; });
 
       if (shuf.on) {
         shuf.order = current ? [current].concat(shuffleArray(rest)) : shuffleArray(rest);
@@ -1400,23 +1761,14 @@
 
     function nextTrack() {
       if (!tracks.length) return;
-
-      if (!shuf.on) {
-        loadTrack(currentIndex + 1, true);
-        return;
-      }
+      if (!shuf.on) { loadTrack(currentIndex + 1, true); return; }
 
       if (shuf.order.length !== tracks.length) syncOrder();
-
       let next = shuf.cursor + 1;
 
       if (!(next >= 0 && next < shuf.order.length)) {
-        // Nueva vuelta barajada, sin repetir la canción actual
         const current = tracks[currentIndex] ? tracks[currentIndex].src : '';
-        const rest = tracks.map(function (t) { return t.src; }).filter(function (src) {
-          return src !== current;
-        });
-
+        const rest = tracks.map(function (t) { return t.src; }).filter(function (src) { return src !== current; });
         shuf.order = current ? [current].concat(shuffleArray(rest)) : shuffleArray(rest);
         next = 1;
       }
@@ -1425,6 +1777,28 @@
       if (index < 0) { loadTrack(currentIndex + 1, true); return; }
 
       shuf.cursor = next;
+      loadTrack(index, true);
+    }
+
+    // Doble función: si llevas >3 s reinicia; si no, vuelve a la pista anterior
+    function prevTrack() {
+      if (!tracks.length) return;
+      if (currentTime() > 3) {
+        restart();
+        return;
+      }
+
+      if (!shuf.on) {
+        loadTrack(currentIndex - 1, true);
+        return;
+      }
+
+      if (shuf.order.length !== tracks.length) syncOrder();
+      const prev = shuf.cursor > 0 ? shuf.cursor - 1 : shuf.order.length - 1;
+      const index = findIndexBySrc(shuf.order[prev]);
+      if (index < 0) { loadTrack(currentIndex - 1, true); return; }
+
+      shuf.cursor = prev;
       loadTrack(index, true);
     }
 
@@ -1441,7 +1815,9 @@
 
     function totalDuration() {
       if (state.mode === 'file') {
-        return isFinite(audio.duration) ? audio.duration : 0;
+        if (isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+        const cur = tracks[currentIndex];
+        return (cur && cur.duration > 0) ? cur.duration : 0;
       }
       return SYNTH_DURATION;
     }
@@ -1478,7 +1854,6 @@
     function uiLoop() {
       if (performance.now() - lastRender > 60) render();
 
-      // El pad sintetizado vuelve a empezar al acabar
       if (state.mode === 'synth' && state.playing && elapsedSynth() >= SYNTH_DURATION) {
         state.synthOffset = 0;
         state.synthStartedAt = performance.now();
@@ -1487,15 +1862,25 @@
       requestAnimationFrame(uiLoop);
     }
 
+    const BASE_TITLE = '.bat · bio';
+
+    function syncDocumentTitle() {
+      const cur = tracks[currentIndex];
+      document.title = (state.playing && cur) ? ('▶ ' + displayTitle(cur) + ' · .bat') : BASE_TITLE;
+    }
+
     function setPlayButton() {
+      document.body.classList.toggle('is-playing', state.playing);
       ui.btnPlay.innerHTML = state.playing ? ICONS.pause : ICONS.play;
+      ui.btnPlay.classList.toggle('is-playing', state.playing);
       const label = state.playing ? 'Pausar' : 'Reproducir';
       ui.btnPlay.setAttribute('aria-label', label);
       ui.btnPlay.title = label;
+      syncDocumentTitle();
     }
 
     /* ============================================================
-       4) SINTETIZADOR WEB AUDIO (respaldo)
+       4) WEB AUDIO (analizador + volumen uniforme en iOS + sintetizador)
        ============================================================ */
     let audioCtx = null;
     let masterGain = null;
@@ -1529,19 +1914,31 @@
       return true;
     }
 
-    // Lleva el <audio> al analizador. Si el navegador restringe el origen
-    // (por ejemplo file://), se deja el audio tal cual y sigue sonando.
+    // Enruta el <audio> por Web Audio en http(s) (analizador + volumen iOS).
+    // En file:// Chromium silencia MediaElementSource por CORS, así que dejamos <audio> directo.
     function routeMediaElement() {
-      if (mediaRouted || !audioCtx || !analyser) return;
+      if (mediaRouted || !audioCtx || !masterGain) return;
+      if (location.protocol === 'file:') return;
 
       try {
         mediaSource = audioCtx.createMediaElementSource(audio);
-        mediaSource.connect(analyser);
+        mediaSource.connect(masterGain);
         mediaRouted = true;
+        audio.volume = 1;
+        audio.muted = false;
+        applyMasterGain();
       } catch (e) {
         mediaSource = null;
         mediaRouted = false;
       }
+    }
+
+    function applyMasterGain() {
+      if (!masterGain || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const target = state.muted ? 0.0001 : Math.max(0.0001, state.volume);
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(target, now, 0.03);
     }
 
     function stopSynth(fade) {
@@ -1551,7 +1948,6 @@
       const now = audioCtx.currentTime;
       const out = synthOut;
       const voices = synthVoices;
-
       synthOut = null;
       synthVoices = [];
 
@@ -1559,7 +1955,7 @@
         out.gain.cancelScheduledValues(now);
         out.gain.setValueAtTime(Math.max(out.gain.value, 0.0001), now);
         out.gain.exponentialRampToValueAtTime(0.0001, now + fade);
-      } catch (e) { /* noop */ }
+      } catch (e) {}
 
       setTimeout(function () {
         voices.forEach(function (n) { try { n.stop(); } catch (e) {} });
@@ -1569,11 +1965,9 @@
 
     function startSynth() {
       if (!ensureAudioContext()) return;
-
       stopSynth(0.35);
 
       const now = audioCtx.currentTime;
-
       const out = audioCtx.createGain();
       out.gain.setValueAtTime(0.0001, now);
       out.gain.exponentialRampToValueAtTime(VOL, now + 0.9);
@@ -1585,7 +1979,6 @@
       filter.Q.value = 0.85;
       filter.connect(out);
 
-      // Acorde La menor 9 suave
       const notas = [110.0, 164.81, 220.0, 261.63, 329.63];
       const voices = [];
 
@@ -1630,9 +2023,7 @@
        ============================================================ */
     function fallbackASynth() {
       if (state.mode === 'synth') return;
-
       state.mode = 'synth';
-
       audio.removeAttribute('src');
       try { audio.load(); } catch (e) {}
 
@@ -1647,8 +2038,6 @@
 
     function play() {
       if (state.playing) return;
-
-      // El AudioContext se crea en el primer gesto del usuario (política de autoplay)
       ensureAudioContext();
       routeMediaElement();
 
@@ -1667,21 +2056,21 @@
         state.synthStartedAt = performance.now();
       }
       render();
+      syncMediaSessionPlayback();
     }
 
     function pause() {
       if (!state.playing) return;
-
       if (state.mode === 'synth') {
         state.synthOffset += (performance.now() - state.synthStartedAt) / 1000;
         stopSynth(0.4);
       } else {
         audio.pause();
       }
-
       state.playing = false;
       setPlayButton();
       render();
+      syncMediaSessionPlayback();
     }
 
     function toggle() {
@@ -1701,6 +2090,7 @@
         if (state.playing) startSynth();
       }
       render();
+      syncMediaSessionPlayback();
     }
 
     function skipBy(seconds) {
@@ -1712,7 +2102,6 @@
     function seek(ratio) {
       const dur = totalDuration();
       if (!(dur > 0)) return;
-
       ratio = Math.max(0, Math.min(1, ratio));
 
       if (state.mode === 'file') {
@@ -1722,6 +2111,7 @@
         state.synthStartedAt = performance.now();
       }
       render();
+      syncMediaSessionPlayback();
     }
 
     /* ============================================================
@@ -1739,7 +2129,7 @@
     function saveVolume(value) {
       try {
         localStorage.setItem(VOLUME_KEY, String(Math.round(clamp(value, 0, 1) * 100) / 100));
-      } catch (e) { /* modo privado */ }
+      } catch (e) {}
     }
 
     function setMuteIcon() {
@@ -1747,44 +2137,38 @@
       ui.btnMute.innerHTML = level <= 0.001 ? ICONS.volOff : (level > 0.66 ? ICONS.volOn : ICONS.volMid);
       const label = level <= 0.001 ? 'Activar sonido' : 'Silenciar';
       ui.btnMute.setAttribute('aria-label', label);
-      ui.btnMute.title = label;
+      ui.btnMute.title = label + ' (M)';
     }
 
     function syncVolumeUI() {
       const shown = state.muted ? 0 : state.volume;
       const pct = Math.round(shown * 100);
-
       ui.volSlider.value = String(shown);
       ui.volSlider.style.setProperty('--vol-pct', pct + '%');
       ui.volSlider.setAttribute('aria-valuetext', pct + '%');
-
       setMuteIcon();
     }
 
     function applyVolume(value) {
       value = clamp(Number(value) || 0, 0, 1);
-
       state.volume = value;
       state.muted = value <= 0.001;
 
-      audio.muted = state.muted;
-      audio.volume = value;
+      if (mediaRouted) {
+        audio.muted = false;
+        audio.volume = 1;
+      } else {
+        audio.muted = state.muted;
+        audio.volume = value;
+      }
 
       if (value > 0) state.lastVolume = value;
       saveVolume(value > 0 ? value : state.lastVolume);
-
-      if (masterGain && audioCtx) {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setTargetAtTime(state.muted ? 0.0001 : Math.max(0.0001, value), now, 0.05);
-      }
-
+      applyMasterGain();
       syncVolumeUI();
     }
 
-    function setVolumeFromSlider() {
-      applyVolume(parseFloat(ui.volSlider.value));
-    }
+    function setVolumeFromSlider() { applyVolume(parseFloat(ui.volSlider.value)); }
 
     function toggleMute() {
       if (state.muted || state.volume <= 0.001) {
@@ -1796,7 +2180,7 @@
     }
 
     /* ============================================================
-       7) TOAST Y DISCORD
+       7) TOAST, DISCORD Y LANYARD WEBSOCKET EN TIEMPO REAL
        ============================================================ */
     let toastTimer = 0;
 
@@ -1809,10 +2193,8 @@
       }, 2200);
     }
 
-    /* ============================================================
-       7b) ESTADO DE DISCORD (Lanyard API)
-       ============================================================ */
     const LANYARD_API = 'https://api.lanyard.rest/v1/users/';
+    const LANYARD_WS = 'wss://api.lanyard.rest/socket';
 
     const PRESENCE = {
       online: { text: 'ONLINE', color: '#23a55a' },
@@ -1821,51 +2203,112 @@
       offline: { text: 'OFFLINE', color: '#80848e' }
     };
 
-    function resetPresence() {
-      ui.statusDot.style.removeProperty('background');
-      ui.statusDot.style.removeProperty('box-shadow');
-      ui.statusText.textContent = 'ONLINE';
+    function formatActivity(data) {
+      if (!data) return '';
+
+      if (data.listening_to_spotify && data.spotify && data.spotify.song) {
+        const sp = data.spotify;
+        return 'Escuchando ' + sp.song + (sp.artist ? ' · ' + sp.artist : '');
+      }
+
+      const acts = Array.isArray(data.activities) ? data.activities : [];
+      const rich = acts.find(function (a) { return a && a.type !== 4 && a.name; });
+      if (rich) {
+        const prefix = rich.type === 1 ? 'En directo: '
+          : rich.type === 2 ? 'Escuchando '
+          : rich.type === 3 ? 'Viendo '
+          : rich.type === 5 ? 'Compitiendo en '
+          : 'Jugando a ';
+        return prefix + rich.name + (rich.details ? ' · ' + rich.details : '');
+      }
+
+      const custom = acts.find(function (a) { return a && a.type === 4 && a.state; });
+      if (custom) return custom.state;
+
+      return '';
     }
 
-    function showPresence(status) {
-      const presence = PRESENCE[status];
+    function applyPresenceData(data) {
+      if (!data) return;
 
-      if (!presence) { resetPresence(); return; }
+      const status = PRESENCE[data.discord_status];
+      if (status) {
+        ui.statusText.textContent = status.text;
+        ui.statusDot.style.background = status.color;
+        ui.statusDot.style.boxShadow = '0 0 8px 1px ' + status.color;
+      }
 
-      ui.statusText.textContent = presence.text;
-      ui.statusDot.style.background = presence.color;
-      ui.statusDot.style.boxShadow = '0 0 8px 1px ' + presence.color;
+      const actText = formatActivity(data);
+      if (actText) {
+        ui.activity.textContent = actText;
+        ui.activity.title = actText;
+        ui.activity.classList.remove('is-hidden');
+      } else {
+        ui.activity.textContent = '';
+        ui.activity.classList.add('is-hidden');
+      }
     }
 
     function initPresence() {
       const id = String(CONFIG.discordUserId || '').trim();
-      if (!id) return; // sin ID se mantiene el ONLINE del tema
+      if (!id) return;
 
-      function poll() {
-        fetch(LANYARD_API + encodeURIComponent(id), { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            const presence = data && data.data ? data.data : null;
-            if (presence && presence.discord_status) showPresence(presence.discord_status);
-          })
-          .catch(function () { /* sin conexión: se queda el estado por defecto */ });
+      // Carga inmediata vía REST mientras abre el WebSocket
+      fetch(LANYARD_API + encodeURIComponent(id), { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (json) {
+          if (json && json.data) applyPresenceData(json.data);
+        })
+        .catch(function () {});
+
+      // WebSocket en tiempo real con reconexión automática
+      let ws = null;
+      let hb = 0;
+      let retry = 2000;
+
+      function connect() {
+        if (!('WebSocket' in window)) return;
+        try {
+          ws = new WebSocket(LANYARD_WS);
+        } catch (e) { return; }
+
+        ws.onmessage = function (ev) {
+          let msg;
+          try { msg = JSON.parse(ev.data); } catch (e) { return; }
+
+          if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+            clearInterval(hb);
+            hb = setInterval(function () {
+              if (ws && ws.readyState === 1) ws.send(JSON.stringify({ op: 3 }));
+            }, msg.d.heartbeat_interval);
+            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
+            retry = 2000;
+          } else if (msg.op === 0 && msg.d) {
+            applyPresenceData(msg.d);
+          }
+        };
+
+        ws.onclose = function () {
+          clearInterval(hb);
+          setTimeout(connect, retry);
+          retry = Math.min(retry * 1.8, 30000);
+        };
+
+        ws.onerror = function () {
+          try { ws.close(); } catch (e) {}
+        };
       }
 
-      poll();
-      setInterval(poll, 30000);
+      connect();
     }
 
     async function copyDiscord() {
       const user = CONFIG.discordUser;
-
       try {
         await navigator.clipboard.writeText(user);
         showToast('Usuario ' + user + ' copiado');
         return;
-      } catch (err) { /* seguimos al fallback */ }
+      } catch (err) {}
 
       const ta = document.createElement('textarea');
       ta.value = user;
@@ -1879,7 +2322,6 @@
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       ta.remove();
-
       showToast(ok ? 'Usuario ' + user + ' copiado' : 'No se pudo copiar');
     }
 
@@ -1888,12 +2330,14 @@
        ============================================================ */
     ui.btnPlay.addEventListener('click', toggle);
     ui.btnNext.addEventListener('click', nextTrack);
+    ui.btnPrev.addEventListener('click', prevTrack);
     ui.btnShuffle.addEventListener('click', toggleShuffle);
-    ui.btnRestart.addEventListener('click', restart);
+    ui.btnList.addEventListener('click', function () { togglePlaylist(); });
     ui.btnMute.addEventListener('click', toggleMute);
     ui.volSlider.addEventListener('input', setVolumeFromSlider);
     ui.volSlider.addEventListener('change', setVolumeFromSlider);
     ui.btnDiscord.addEventListener('click', copyDiscord);
+    if (ui.enterOverlay) ui.enterOverlay.addEventListener('click', enterSite);
 
     // Progreso: clic y arrastre
     let dragging = false;
@@ -1924,12 +2368,25 @@
     ui.seek.addEventListener('pointerup', endDrag);
     ui.seek.addEventListener('pointercancel', endDrag);
 
-    // Atajos globales de teclado (escritorio)
+    // Atajos globales de teclado
     window.addEventListener('keydown', function (e) {
       const target = e.target;
       const tag = target && target.tagName ? target.tagName : '';
 
-      if (e.defaultPrevented) return; // ya lo manejó la barra de progreso
+      if (!hasEntered) {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          enterSite();
+        }
+        return;
+      }
+
+      if (e.code === 'Escape' && ui.playlist.classList.contains('open')) {
+        togglePlaylist(false);
+        return;
+      }
+
+      if (e.defaultPrevented) return;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (target && target.isContentEditable) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1949,10 +2406,13 @@
         toggleMute();
       } else if (e.code === 'KeyN') {
         nextTrack();
+      } else if (e.code === 'KeyP') {
+        prevTrack();
+      } else if (e.code === 'KeyL') {
+        togglePlaylist();
       }
     });
 
-    // Teclado sobre el progreso: ±5 s
     ui.seek.addEventListener('keydown', function (e) {
       const dur = totalDuration();
       if (!dur) return;
@@ -1968,9 +2428,11 @@
       }
     });
 
-    // Eventos del audio fijo
     audio.addEventListener('loadedmetadata', function () {
-      if (state.mode === 'file') render();
+      if (state.mode === 'file') {
+        render();
+        syncMediaSessionPlayback();
+      }
     });
 
     audio.addEventListener('ended', function () {
@@ -1978,7 +2440,7 @@
       setPlayButton();
       try { audio.currentTime = 0; } catch (e) {}
       render();
-      nextTrack(); // aleatorio con memoria o siguiente en orden
+      nextTrack();
     });
 
     audio.addEventListener('error', function () {
@@ -1987,28 +2449,41 @@
     });
 
     /* ============================================================
-       9) TILT 3D SUTIL (tarjeta de perfil)
+       9) TILT 3D SUAVE (tarjeta de perfil)
        ============================================================ */
     const profileCard = document.querySelector('.profile');
 
-    profileCard.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      const rect = profileCard.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!REDUCED_MOTION) {
+      profileCard.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        profileCard.classList.add('is-tilting');
+      });
 
-      profileCard.style.transform =
-        'perspective(800px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
-    });
+      profileCard.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        const rect = profileCard.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        const px = lx / rect.width - 0.5;
+        const py = ly / rect.height - 0.5;
 
-    profileCard.addEventListener('pointerleave', function () {
-      profileCard.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
-    });
+        profileCard.style.setProperty('--mx', lx.toFixed(1) + 'px');
+        profileCard.style.setProperty('--my', ly.toFixed(1) + 'px');
+        profileCard.style.transform =
+          'perspective(820px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
+      });
+
+      profileCard.addEventListener('pointerleave', function () {
+        profileCard.classList.remove('is-tilting');
+        profileCard.style.transform = 'perspective(820px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
 
     /* ============================================================
        ARRANQUE
        ============================================================ */
     setPlayButton();
+    initMediaSessionHandlers();
 
     state.lastVolume = loadVolume();
     state.volume = state.lastVolume;
@@ -2023,7 +2498,7 @@
     requestAnimationFrame(uiLoop);
 
     /* ============================================================
-       10) FONDO 3D LÍQUIDO (Three.js)
+       10) FONDO 3D LÍQUIDO EN GPU (Three.js 0.149 + Vertex Shader)
        ============================================================ */
     (function fondo3D() {
       const T = window.THREE;
@@ -2046,13 +2521,13 @@
       renderer.setSize(window.innerWidth, window.innerHeight, false);
       renderer.outputEncoding = T.sRGBEncoding;
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.9;
+      renderer.toneMappingExposure = 0.94;
 
       const scene = new T.Scene();
       const camera = new T.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 60);
       camera.position.set(0, 0, 3.7);
 
-      /* --- Entorno y luces: se regeneran con la portada de cada canción --- */
+      /* --- Entorno y luces --- */
       const envCanvas = document.createElement('canvas');
       envCanvas.width = 1024;
       envCanvas.height = 512;
@@ -2097,21 +2572,19 @@
         g2d.fillStyle = grad;
         g2d.fillRect(0, 0, 1024, 512);
 
-        halo(300, 220, 260, cssRGB(main), 0.35);
-        halo(760, 300, 320, cssRGB(light), 0.22);
+        halo(300, 220, 260, cssRGB(main), 0.38);
+        halo(760, 300, 320, cssRGB(light), 0.24);
       }
 
       let envTexture = null;
 
       function buildEnv(dark, main, second, light) {
         paintEnv(dark, main, second, light);
-
         const envTex = new T.CanvasTexture(envCanvas);
         envTex.mapping = T.EquirectangularReflectionMapping;
 
         const pmrem = new T.PMREMGenerator(renderer);
         if (pmrem.compileEquirectangularShader) pmrem.compileEquirectangularShader();
-
         const next = pmrem.fromEquirectangular(envTex).texture;
 
         envTex.dispose();
@@ -2129,15 +2602,14 @@
         light: { r: 217, g: 184, b: 255 }
       };
 
-      /* --- Luces suaves y lejanas (sin puntos blancos quemados) --- */
       const luzAmb = new T.AmbientLight(0x120a1c, 0.8);
       scene.add(luzAmb);
 
-      const luzA = new T.DirectionalLight(0x7b3fd6, 0.5);
+      const luzA = new T.DirectionalLight(0x7b3fd6, 0.55);
       luzA.position.set(4, 5, 6);
       scene.add(luzA);
 
-      const luzB = new T.DirectionalLight(0xb28cff, 0.3);
+      const luzB = new T.DirectionalLight(0xb28cff, 0.35);
       luzB.position.set(-5, 2, 4);
       scene.add(luzB);
 
@@ -2145,9 +2617,7 @@
       luzC.position.set(5, 4, 6);
       scene.add(luzC);
 
-      function colorOf(c) {
-        return new T.Color(c.r / 255, c.g / 255, c.b / 255);
-      }
+      function colorOf(c) { return new T.Color(c.r / 255, c.g / 255, c.b / 255); }
 
       const goal = {
         mat: colorOf(DEFAULT_SCENE.dark),
@@ -2159,7 +2629,6 @@
 
       window.__applySceneTheme = function (theme) {
         if (!theme || !theme.dark || !theme.main) return;
-
         const dark = theme.dark;
         const main = theme.main;
         const second = theme.second || main;
@@ -2172,25 +2641,121 @@
         goal.c.copy(colorOf(second));
 
         buildEnv(dark, main, second, light);
+
+        if (REDUCED_MOTION) {
+          mat.color.copy(goal.mat);
+          luzAmb.color.copy(goal.amb);
+          luzA.color.copy(goal.a);
+          luzB.color.copy(goal.b);
+          luzC.color.copy(goal.c);
+          renderer.render(scene, camera);
+        }
       };
 
       buildEnv(DEFAULT_SCENE.dark, DEFAULT_SCENE.main, DEFAULT_SCENE.second, DEFAULT_SCENE.light);
-      if (window.__theme) window.__applySceneTheme(window.__theme);
 
-      /* --- Esfera de alta resolución, tipo obsidiana líquida --- */
-      const geo = new T.SphereGeometry(1.1, 128, 128);
+      /* --- Esfera de obsidiana líquida iridiscente deformada en GPU --- */
+      const isCompact = window.innerWidth < 768;
+      const segs = isCompact ? 64 : 96;
+      const geo = new T.SphereGeometry(1.1, segs, segs);
+
+      const shaderUniforms = {
+        uTime: { value: 0 },
+        uAmp: { value: 1.0 }
+      };
 
       const mat = new T.MeshPhysicalMaterial({
         color: 0x0b0612,
-        metalness: 0.95,
+        metalness: 0.94,
         roughness: 0.12,
-        iridescence: 0.8,
-        iridescenceIOR: 1.6,
-        iridescenceThicknessRange: [120, 600],
-        clearcoat: 0.4,
-        clearcoatRoughness: 0.3,
-        envMapIntensity: 1.0
+        iridescence: 0.85,
+        iridescenceIOR: 1.55,
+        iridescenceThicknessRange: [140, 560],
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.26,
+        envMapIntensity: 1.05
       });
+
+      const NOISE_GLSL = [
+        'uniform float uTime;',
+        'uniform float uAmp;',
+        'vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }',
+        'vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }',
+        'vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }',
+        'vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }',
+        'float snoise(vec3 v) {',
+        '  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);',
+        '  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);',
+        '  vec3 i  = floor(v + dot(v, C.yyy));',
+        '  vec3 x0 = v - i + dot(i, C.xxx);',
+        '  vec3 g = step(x0.yzx, x0.xyz);',
+        '  vec3 l = 1.0 - g;',
+        '  vec3 i1 = min(g.xyz, l.zxy);',
+        '  vec3 i2 = max(g.xyz, l.zxy);',
+        '  vec3 x1 = x0 - i1 + C.xxx;',
+        '  vec3 x2 = x0 - i2 + C.yyy;',
+        '  vec3 x3 = x0 - D.yyy;',
+        '  i = mod289(i);',
+        '  vec4 p = permute(permute(permute(',
+        '    i.z + vec4(0.0, i1.z, i2.z, 1.0))',
+        '    + i.y + vec4(0.0, i1.y, i2.y, 1.0))',
+        '    + i.x + vec4(0.0, i1.x, i2.x, 1.0));',
+        '  float n_ = 0.142857142857;',
+        '  vec3 ns = n_ * D.wyz - D.xzx;',
+        '  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);',
+        '  vec4 x_ = floor(j * ns.z);',
+        '  vec4 y_ = floor(j - 7.0 * x_);',
+        '  vec4 x = x_ * ns.x + ns.yyyy;',
+        '  vec4 y = y_ * ns.x + ns.yyyy;',
+        '  vec4 h = 1.0 - abs(x) - abs(y);',
+        '  vec4 b0 = vec4(x.xy, y.xy);',
+        '  vec4 b1 = vec4(x.zw, y.zw);',
+        '  vec4 s0 = floor(b0) * 2.0 + 1.0;',
+        '  vec4 s1 = floor(b1) * 2.0 + 1.0;',
+        '  vec4 sh = -step(h, vec4(0.0));',
+        '  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;',
+        '  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;',
+        '  vec3 p0 = vec3(a0.xy, h.x);',
+        '  vec3 p1 = vec3(a0.zw, h.y);',
+        '  vec3 p2 = vec3(a1.xy, h.z);',
+        '  vec3 p3 = vec3(a1.zw, h.w);',
+        '  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));',
+        '  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;',
+        '  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);',
+        '  m = m * m;',
+        '  return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));',
+        '}',
+        'vec3 displacePos(vec3 pos) {',
+        '  vec3 dir = normalize(pos);',
+        '  float freq = 1.45;',
+        '  float n1 = snoise(dir * freq + vec3(uTime, uTime * 0.83, uTime * 0.67));',
+        '  float n2 = snoise(dir * freq * 2.15 + vec3(-uTime * 1.35, uTime * 1.15, -uTime * 1.05));',
+        '  float s = 1.0 + (n1 * 0.075 + n2 * 0.028) * uAmp;',
+        '  return pos * s;',
+        '}'
+      ].join('\n');
+
+      mat.onBeforeCompile = function (shader) {
+        shader.uniforms.uTime = shaderUniforms.uTime;
+        shader.uniforms.uAmp = shaderUniforms.uAmp;
+
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\n' + NOISE_GLSL)
+          .replace('#include <beginnormal_vertex>', [
+            'vec3 dDir = normalize(position);',
+            'float dLen = length(position);',
+            'vec3 dUp = abs(dDir.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);',
+            'vec3 dT1 = normalize(cross(dUp, dDir));',
+            'vec3 dT2 = cross(dDir, dT1);',
+            'float dEps = 0.025;',
+            'vec3 dP0 = displacePos(position);',
+            'vec3 dP1 = displacePos(normalize(position + dT1 * dEps) * dLen);',
+            'vec3 dP2 = displacePos(normalize(position + dT2 * dEps) * dLen);',
+            'vec3 objectNormal = normalize(cross(dP1 - dP0, dP2 - dP0));',
+            'if (dot(objectNormal, dDir) < 0.0) objectNormal = -objectNormal;'
+          ].join('\n'))
+          .replace('#include <begin_vertex>', 'vec3 transformed = dP0;');
+      };
 
       const mesh = new T.Mesh(geo, mat);
       const group = new T.Group();
@@ -2199,81 +2764,9 @@
       group.rotation.z = 0.3;
       scene.add(group);
 
-      const posAttr = geo.attributes.position;
-      const count = posAttr.count;
-      const basePos = new Float32Array(posAttr.array);
+      if (window.__theme) window.__applySceneTheme(window.__theme);
 
-      /* --- Ruido de Perlin 3D (suave, sin aristas) --- */
-      const perm = new Uint8Array(512);
-      (function buildPerm() {
-        const p = new Uint8Array(256);
-        for (let i = 0; i < 256; i++) p[i] = i;
-        let seed = 20261203;
-        for (let i = 255; i > 0; i--) {
-          seed = (seed * 16807) % 2147483647;
-          const j = seed % (i + 1);
-          const tmp = p[i]; p[i] = p[j]; p[j] = tmp;
-        }
-        for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
-      })();
-
-      function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-      function mezcla(a, b, t) { return a + t * (b - a); }
-
-      function gradPerlin(hash, x, y, z) {
-        const h = hash & 15;
-        switch (h) {
-          case 0: return x + y;
-          case 1: return -x + y;
-          case 2: return x - y;
-          case 3: return -x - y;
-          case 4: return x + z;
-          case 5: return -x + z;
-          case 6: return x - z;
-          case 7: return -x - z;
-          case 8: return y + z;
-          case 9: return -y + z;
-          case 10: return y - z;
-          case 11: return -y - z;
-          case 12: return y + x;
-          case 13: return -y + z;
-          case 14: return y - x;
-          default: return -y - z;
-        }
-      }
-
-      function noise3(x, y, z) {
-        const X = Math.floor(x) & 255;
-        const Y = Math.floor(y) & 255;
-        const Z = Math.floor(z) & 255;
-
-        x -= Math.floor(x);
-        y -= Math.floor(y);
-        z -= Math.floor(z);
-
-        const u = fade(x);
-        const v = fade(y);
-        const w = fade(z);
-
-        const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z;
-        const B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
-
-        return mezcla(
-          mezcla(
-            mezcla(gradPerlin(perm[AA], x, y, z), gradPerlin(perm[BA], x - 1, y, z), u),
-            mezcla(gradPerlin(perm[AB], x, y - 1, z), gradPerlin(perm[BB], x - 1, y - 1, z), u),
-            v
-          ),
-          mezcla(
-            mezcla(gradPerlin(perm[AA + 1], x, y, z - 1), gradPerlin(perm[BA + 1], x - 1, y, z - 1), u),
-            mezcla(gradPerlin(perm[AB + 1], x, y - 1, z - 1), gradPerlin(perm[BB + 1], x - 1, y - 1, z - 1), u),
-            v
-          ),
-          w
-        );
-      }
-
-      /* --- Bucle de animación --- */
+      /* --- Bucle de animación (solo actualiza uniforms y matrices) --- */
       const clock = new T.Clock();
       let energy = 0;
       let bassLevel = 0;
@@ -2282,11 +2775,14 @@
       let mx = 0, my = 0, tmx = 0, tmy = 0;
       let running = true;
       let firstFrame = true;
+      let simTime = 0;
 
-      window.addEventListener('pointermove', function (e) {
-        tmx = (e.clientX / window.innerWidth) * 2 - 1;
-        tmy = (e.clientY / window.innerHeight) * 2 - 1;
-      }, { passive: true });
+      if (!REDUCED_MOTION) {
+        window.addEventListener('pointermove', function (e) {
+          tmx = (e.clientX / window.innerWidth) * 2 - 1;
+          tmy = (e.clientY / window.innerHeight) * 2 - 1;
+        }, { passive: true });
+      }
 
       document.addEventListener('visibilitychange', function () {
         running = !document.hidden;
@@ -2298,7 +2794,16 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        if (REDUCED_MOTION) renderer.render(scene, camera);
       }, { passive: true });
+
+      if (REDUCED_MOTION) {
+        shaderUniforms.uTime.value = 0.5;
+        shaderUniforms.uAmp.value = 0.85;
+        renderer.render(scene, camera);
+        document.body.classList.add('ready');
+        return;
+      }
 
       function frame() {
         requestAnimationFrame(frame);
@@ -2307,7 +2812,6 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
 
-        // Transición de 0,6 s de la esfera y las luces al color de la portada
         const mix = Math.min(1, dt / 0.6);
         mat.color.lerp(goal.mat, mix);
         luzAmb.color.lerp(goal.amb, mix);
@@ -2315,12 +2819,9 @@
         luzB.color.lerp(goal.b, mix);
         luzC.color.lerp(goal.c, mix);
 
-        // Se agita un poco más con la música
         energy += ((state.playing ? 1 : 0) - energy) * Math.min(1, dt * 2);
 
-        // Graves (10 primeros bins): se mide el golpe sobre el nivel sostenido,
-        // así la esfera late con el 808 en vez de quedarse al máximo.
-        if (analyser && analyserData) {
+        if (analyser && analyserData && state.playing && (mediaRouted || state.mode === 'synth')) {
           analyser.getByteFrequencyData(analyserData);
           let low = 0;
           for (let i = 0; i < 10; i++) low += analyserData[i];
@@ -2331,45 +2832,24 @@
 
           const pulse = Math.max(0, low - bassFloor);
           bassLevel += (pulse - bassLevel) * Math.min(1, dt * 10);
+        } else if (state.playing) {
+          // Pulso suave de respaldo en file:// donde Web Audio no analiza el <audio>
+          const softPulse = 0.08 + 0.06 * Math.max(0, Math.sin(t * 4.2));
+          bassLevel += (softPulse - bassLevel) * Math.min(1, dt * 6);
         } else {
           bassFloorSet = false;
           bassLevel += (0 - bassLevel) * Math.min(1, dt * 3);
         }
 
-        // Reacción suave al ratón
         mx += (tmx - mx) * Math.min(1, dt * 3.5);
         my += (tmy - my) * Math.min(1, dt * 3.5);
 
-        const tt = t * (0.12 + energy * 0.10);
-        const amt = 1 + energy * 0.55 + bassLevel * 1.6;
-        const freq = 1.7;
-        const arr = posAttr.array;
+        simTime += dt * (0.12 + energy * 0.11);
+        shaderUniforms.uTime.value = simTime;
+        shaderUniforms.uAmp.value = 1.0 + energy * 0.55 + bassLevel * 1.65;
 
-        for (let i = 0; i < count; i++) {
-          const ix = i * 3;
-          const bx = basePos[ix], by = basePos[ix + 1], bz = basePos[ix + 2];
-          const len = Math.sqrt(bx * bx + by * by + bz * bz) || 1;
-          const nx = bx / len, ny = by / len, nz = bz / len;
-
-          // Dos octavas de ruido suave = superficie líquida sin aristas
-          const n1 = noise3(nx * freq + tt, ny * freq + tt * 0.83, nz * freq + tt * 0.67);
-          const n2 = noise3(nx * freq * 2.2 - tt * 1.4, ny * freq * 2.2 + tt * 1.2, nz * freq * 2.2 - tt * 1.1);
-
-          const s = 1 + (n1 * 0.085 + n2 * 0.032) * amt;
-
-          arr[ix] = bx * s;
-          arr[ix + 1] = by * s;
-          arr[ix + 2] = bz * s;
-        }
-
-        posAttr.needsUpdate = true;
-        geo.computeVertexNormals(); // superficie 100 % curva y suave
-
-        // Rotación base + inclinación por ratón
         group.rotation.y = t * (0.085 + energy * 0.10) + mx * 0.5;
         group.rotation.x = 0.18 + my * 0.26 + Math.sin(t * 0.2) * 0.04;
-
-        // Crece con la música y late con los graves
         group.scale.setScalar(1 + energy * 0.035 + bassLevel * 0.12);
 
         camera.position.x += (mx * 0.3 - camera.position.x) * Math.min(1, dt * 3);

@@ -1,29 +1,455 @@
 [
-  { "src": "assets/songs/01 - SOLO POR VOS.mp3" },
-  { "src": "assets/songs/02 - M.A.I.mp3" },
-  { "src": "assets/songs/03 - 3 PECADOS DESPUES….mp3" },
-  { "src": "assets/songs/04 - Cicatrices.mp3" },
-  { "src": "assets/songs/05 - Besame Sin Sentir.mp3" },
-  { "src": "assets/songs/06 - She Don't Give a Fo.mp3" },
-  { "src": "assets/songs/07 - Ameri.mp3" },
-  { "src": "assets/songs/08 - DOM1NGO.mp3" },
-  { "src": "assets/songs/09 - Morocha.mp3" },
-  { "src": "assets/songs/10 - Dangerous.mp3" },
-  { "src": "assets/songs/11 - Rain.mp3" },
-  { "src": "assets/songs/12 - Rain II.mp3" },
-  { "src": "assets/songs/14 - Plasma.mp3" },
-  { "src": "assets/songs/15 - ARRANCÁRMELO.mp3" },
-  { "src": "assets/songs/16 - CANGURO.mp3" },
-  { "src": "assets/songs/17 - Veneno.mp3" },
-  { "src": "assets/songs/18 - MEDIA LUNA.mp3" },
-  { "src": "assets/songs/19 - Todas Son Iguales.mp3" },
-  { "src": "assets/songs/20 - Catarsis.mp3" },
-  { "src": "assets/songs/21 - De Camino a Roma.mp3" },
-  { "src": "assets/songs/22 - Solo.mp3" },
-  { "src": "assets/songs/23 - Caja de Cristal.mp3" },
-  { "src": "assets/songs/24 - Lo Real.mp3" },
-  { "src": "assets/songs/25 - Aviones De Papel.mp3" },
-  { "src": "assets/songs/26 - Bicho raro.mp3" },
-  { "src": "assets/songs/27 - Delirios de un Poeta.mp3" },
-  { "src": "assets/songs/28 - Lo de Siempre.mp3" }
+  {
+    "src": "assets/songs/01 - SOLO POR VOS.mp3",
+    "title": "SOLO POR VOS",
+    "artist": "Trueno",
+    "duration": 200,
+    "cover": "assets/covers/cover-01.webp",
+    "palette": {
+      "main": [
+        195,
+        125,
+        87
+      ],
+      "second": [
+        136,
+        76,
+        53
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/02 - M.A.I.mp3",
+    "title": "M.A.I",
+    "artist": "Milo j",
+    "duration": 184,
+    "cover": "assets/covers/cover-02.webp"
+  },
+  {
+    "src": "assets/songs/03 - 3 PECADOS DESPUES….mp3",
+    "title": "3 PECADOS DESPUES…",
+    "artist": "Milo j",
+    "duration": 119,
+    "cover": "assets/covers/cover-03.webp",
+    "palette": {
+      "main": [
+        86,
+        8,
+        12
+      ],
+      "second": [
+        133,
+        119,
+        102
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/04 - Cicatrices.mp3",
+    "title": "Cicatrices",
+    "artist": "Natos y Waor",
+    "duration": 176,
+    "cover": "assets/covers/cover-04.webp",
+    "palette": {
+      "main": [
+        197,
+        57,
+        37
+      ],
+      "second": [
+        184,
+        55,
+        38
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/05 - Besame Sin Sentir.mp3",
+    "title": "Besame Sin Sentir",
+    "artist": "Micro TDH",
+    "duration": 248,
+    "cover": "assets/covers/cover-05.webp",
+    "palette": {
+      "main": [
+        201,
+        129,
+        62
+      ],
+      "second": [
+        117,
+        73,
+        41
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/06 - She Don't Give a Fo.mp3",
+    "title": "She Don't Give a Fo",
+    "artist": "Duki, Khea",
+    "duration": 210,
+    "cover": "assets/covers/cover-06.webp",
+    "palette": {
+      "main": [
+        214,
+        40,
+        107
+      ],
+      "second": [
+        231,
+        120,
+        152
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/07 - Ameri.mp3",
+    "title": "Ameri",
+    "artist": "Duki",
+    "duration": 199,
+    "cover": "assets/covers/cover-07.webp",
+    "palette": {
+      "main": [
+        78,
+        113,
+        162
+      ],
+      "second": [
+        137,
+        165,
+        193
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/08 - DOM1NGO.mp3",
+    "title": "DOM1NGO",
+    "artist": "Milo j",
+    "duration": 189,
+    "cover": "assets/covers/cover-08.webp"
+  },
+  {
+    "src": "assets/songs/09 - Morocha.mp3",
+    "title": "Morocha",
+    "artist": "Milo j",
+    "duration": 139,
+    "cover": "assets/covers/cover-09.webp",
+    "palette": {
+      "main": [
+        115,
+        85,
+        55
+      ],
+      "second": [
+        56,
+        35,
+        14
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/10 - Dangerous.mp3",
+    "title": "Dangerous",
+    "artist": "Nicki Nicole, Trueno, Bizarrap",
+    "duration": 160,
+    "cover": "assets/covers/cover-10.webp",
+    "palette": {
+      "main": [
+        179,
+        1,
+        2
+      ],
+      "second": [
+        227,
+        169,
+        138
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/11 - Rain.mp3",
+    "title": "Rain",
+    "artist": "Trueno",
+    "duration": 183,
+    "cover": "assets/covers/cover-11.webp",
+    "palette": {
+      "main": [
+        102,
+        106,
+        41
+      ],
+      "second": [
+        62,
+        50,
+        82
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/12 - Rain II.mp3",
+    "title": "Rain II",
+    "artist": "Trueno, Taiu, TATOOL, XOVOX",
+    "duration": 198,
+    "cover": "assets/covers/cover-12.webp",
+    "palette": {
+      "main": [
+        37,
+        85,
+        135
+      ],
+      "second": [
+        24,
+        37,
+        56
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/14 - Plasma.mp3",
+    "title": "Plasma",
+    "artist": "DR. GABBA",
+    "duration": 252,
+    "cover": "assets/covers/cover-14.webp",
+    "palette": {
+      "main": [
+        197,
+        167,
+        150
+      ],
+      "second": [
+        198,
+        200,
+        233
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/15 - ARRANCÁRMELO.mp3",
+    "title": "ARRANCÁRMELO",
+    "artist": "WOS",
+    "duration": 184,
+    "cover": "assets/covers/cover-15.webp",
+    "palette": {
+      "main": [
+        101,
+        73,
+        39
+      ],
+      "second": [
+        41,
+        23,
+        6
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/16 - CANGURO.mp3",
+    "title": "CANGURO",
+    "artist": "WOS",
+    "duration": 197,
+    "cover": "assets/covers/cover-16.webp",
+    "palette": {
+      "main": [
+        234,
+        154,
+        69
+      ],
+      "second": [
+        168,
+        87,
+        24
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/17 - Veneno.mp3",
+    "title": "Veneno",
+    "artist": "Delaossa, KIDDO, J.Moods",
+    "duration": 259,
+    "cover": "assets/covers/cover-17.webp",
+    "palette": {
+      "main": [
+        30,
+        104,
+        101
+      ],
+      "second": [
+        105,
+        155,
+        146
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/18 - MEDIA LUNA.mp3",
+    "title": "MEDIA LUNA",
+    "artist": "Mora",
+    "duration": 135,
+    "cover": "assets/covers/cover-18.webp",
+    "palette": {
+      "main": [
+        4,
+        90,
+        194
+      ],
+      "second": [
+        122,
+        148,
+        212
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/19 - Todas Son Iguales.mp3",
+    "title": "Todas Son Iguales",
+    "artist": "Azze, Verdu SZ, LTD 33",
+    "duration": 199,
+    "cover": "assets/covers/cover-19.webp",
+    "palette": {
+      "main": [
+        99,
+        90,
+        60
+      ],
+      "second": [
+        29,
+        27,
+        21
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/20 - Catarsis.mp3",
+    "title": "Catarsis",
+    "artist": "Castro28002",
+    "duration": 214,
+    "cover": "assets/covers/cover-20.webp",
+    "palette": {
+      "main": [
+        119,
+        56,
+        57
+      ],
+      "second": [
+        163,
+        120,
+        120
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/21 - De Camino a Roma.mp3",
+    "title": "De Camino a Roma",
+    "artist": "Castro28002",
+    "duration": 230,
+    "cover": "assets/covers/cover-21.webp"
+  },
+  {
+    "src": "assets/songs/22 - Solo.mp3",
+    "title": "Solo",
+    "artist": "Hard GZ, Dualy",
+    "duration": 165,
+    "cover": "assets/covers/cover-22.webp",
+    "palette": {
+      "main": [
+        201,
+        184,
+        166
+      ],
+      "second": [
+        151,
+        133,
+        120
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/23 - Caja de Cristal.mp3",
+    "title": "Caja de Cristal",
+    "artist": "Hard GZ",
+    "duration": 179,
+    "cover": "assets/covers/cover-23.webp"
+  },
+  {
+    "src": "assets/songs/24 - Lo Real.mp3",
+    "title": "Lo Real",
+    "artist": "Hard GZ, Nikone",
+    "duration": 207,
+    "cover": "assets/covers/cover-24.webp",
+    "palette": {
+      "main": [
+        119,
+        103,
+        100
+      ],
+      "second": [
+        54,
+        61,
+        66
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/25 - Aviones De Papel.mp3",
+    "title": "Aviones De Papel",
+    "artist": "Nikone",
+    "duration": 180,
+    "cover": "assets/covers/cover-25.webp"
+  },
+  {
+    "src": "assets/songs/26 - Bicho raro.mp3",
+    "title": "Bicho raro",
+    "artist": "Natos y Waor",
+    "duration": 238,
+    "cover": "assets/covers/cover-26.webp",
+    "palette": {
+      "main": [
+        197,
+        57,
+        37
+      ],
+      "second": [
+        184,
+        55,
+        38
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/27 - Delirios de un Poeta.mp3",
+    "title": "Delirios de un Poeta",
+    "artist": "013",
+    "duration": 200,
+    "cover": "assets/covers/cover-27.webp",
+    "palette": {
+      "main": [
+        249,
+        2,
+        3
+      ],
+      "second": [
+        151,
+        23,
+        23
+      ]
+    }
+  },
+  {
+    "src": "assets/songs/28 - Lo de Siempre.mp3",
+    "title": "Lo de Siempre",
+    "artist": "Tatox",
+    "duration": 194,
+    "cover": "assets/covers/cover-28.webp",
+    "palette": {
+      "main": [
+        233,
+        199,
+        20
+      ],
+      "second": [
+        170,
+        136,
+        24
+      ]
+    }
+  }
 ]
